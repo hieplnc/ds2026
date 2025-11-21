@@ -33,6 +33,7 @@ public class ClientConnection {
     private void sendSelectedFile(int index) throws IOException {
         File[] filelist = new File(FileServer.FILES_PATH).listFiles();
         File selectedFile = filelist[index];
+        out.writeUTF(selectedFile.getName());
         List<String> filelines = Files.readAllLines(selectedFile.toPath());
         String fileContent = String.join("\n",filelines);
         out.writeUTF(fileContent);

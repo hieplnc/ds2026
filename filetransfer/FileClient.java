@@ -5,6 +5,7 @@ import java.net.*;
 import java.util.Scanner;
 
 public class FileClient {
+    public static final String RECEIVED_PATH = "receivedfile";
     private Socket socket;
     private DataInputStream in;
     private DataOutputStream out;
@@ -12,6 +13,8 @@ public class FileClient {
 
     public FileClient() {
         try {
+            new File(RECEIVED_PATH).mkdirs();
+
             socket = new Socket("127.0.0.1",FileServer.PORT);
             in = new DataInputStream(new BufferedInputStream(socket.getInputStream()));
             out = new DataOutputStream(socket.getOutputStream());
@@ -39,11 +42,19 @@ public class FileClient {
             isSelectionCorrect = userSelection > 0 && userSelection <= maxFiles;
         }
         out.writeUTF(""+userSelection);
+
+        String fileName = in.readUTF();
         String fileContent = in.readUTF();
+
+        File savedFile = new File(RECEIVED_PATH,fileName);
+        try (FileWriter writer = new FileWriter(savedFile)) {
+            writer.write(fileContent);
+        }
 
         System.out.println("-----File START-----");
         System.out.println(fileContent);
         System.out.println("-----FILE END-----");
+        System.out.println("\nFile saved to: "+savedFile);
     }
     
     public static void main(String[] args) {
