@@ -27,4 +27,8 @@ public class FileServer {
                 }).start();
         }
     }
+
+    public static void main(String[] args) {
+        new FileServer();
+    }
 }
