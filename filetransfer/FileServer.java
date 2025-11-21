@@ -4,7 +4,7 @@ import java.io.*;
 import java.net.*;
 
 public class FileServer {
-    public static final String FILES_PATH = "./sendfiles";
+    public static final String FILES_PATH = "sendfiles";
     public static final int PORT = 3000;
     private ServerSocket serverSocket;
 

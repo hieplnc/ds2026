@@ -12,7 +12,7 @@ public class FileClient {
 
     public FileClient() {
         try {
-            socket = new Socket("127.0.1.1",FileServer.PORT);
+            socket = new Socket("127.0.0.1",FileServer.PORT);
             in = new DataInputStream(new BufferedInputStream(socket.getInputStream()));
             out = new DataOutputStream(socket.getOutputStream());
             sc = new Scanner(System.in);

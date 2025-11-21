@@ -51,5 +51,6 @@ public class ClientConnection {
         for (int i = 0; i < filelist.length; i++) {
             menu += String.format(" %d - %s\n",i+1,filelist[i].getName());
         }
+        out.writeUTF(menu);
     }
 }
